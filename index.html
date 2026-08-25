@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | sakuraterrace様 AI動画制作（美容・ダイエットメディア）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-light:#F6F3FF;
+    --bg-dark:#1C1B33;
+    --pink:#FF6F9E;
+    --mint:#5FE3C8;
+    --gold:#FFC857;
+    --plum:#4A3F6B;
+    --text-dark:#24223A;
+    --text-light:#F6F3FF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    color:var(--text-dark);
+    background:var(--bg-light);
+    line-height:1.85;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    line-height:1.4;
+  }
+  .en{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:0.08em;
+  }
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* ===== header ===== */
+  header{
+    position:absolute;top:0;left:0;right:0;
+    padding:28px 0;
+    z-index:10;
+  }
+  header .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .logo{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--text-light);
+    letter-spacing:0.12em;
+  }
+  .logo span{color:var(--gold);}
+  .header-tag{
+    font-size:12px;
+    color:rgba(246,243,255,0.7);
+    border:1px solid rgba(246,243,255,0.3);
+    padding:6px 14px;
+    border-radius:999px;
+  }
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(95,227,200,0.25), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(255,111,158,0.3), transparent 50%),
+      var(--bg-dark);
+    color:var(--text-light);
+    padding:150px 0 100px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:flex;
+    align-items:center;
+    gap:60px;
+    flex-wrap:wrap;
+  }
+  .hero-copy{flex:1 1 460px;min-width:280px;}
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    color:var(--mint);
+    background:rgba(95,227,200,0.1);
+    border:1px solid rgba(95,227,200,0.35);
+    padding:7px 16px;
+    border-radius:999px;
+    margin-bottom:26px;
+  }
+  .hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);}
+  .hero h1{
+    font-size:clamp(30px, 4.6vw, 50px);
+    font-weight:900;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg, var(--pink), var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    font-size:16px;
+    color:rgba(246,243,255,0.82);
+    max-width:520px;
+    margin-bottom:36px;
+  }
+  .hero .to-client{
+    font-size:13px;
+    color:rgba(246,243,255,0.55);
+    margin-bottom:8px;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:linear-gradient(100deg, var(--pink), #ff8fb5);
+    color:#1C1B33;
+    font-weight:700;
+    padding:15px 34px;
+    border-radius:999px;
+    font-size:15px;
+    box-shadow:0 14px 30px rgba(255,111,158,0.35);
+    transition:transform .25s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .cta-btn.ghost{
+    background:transparent;
+    border:1px solid rgba(246,243,255,0.4);
+    color:var(--text-light);
+    box-shadow:none;
+    margin-left:14px;
+  }
+
+  /* phone grid */
+  .phone-stage{
+    flex:1 1 380px;
+    min-width:280px;
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:14px;
+    perspective:900px;
+  }
+  .phone{
+    width:100%;
+    aspect-ratio:9/16;
+    border-radius:16px;
+    position:relative;
+    box-shadow:0 18px 34px rgba(0,0,0,0.45);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding-bottom:10px;
+    overflow:hidden;
+  }
+  .phone::before{
+    content:"";
+    position:absolute;inset:0;
+    background:rgba(0,0,0,0.08);
+  }
+  .phone .num{
+    position:relative;
+    z-index:2;
+    font-size:11px;
+    color:rgba(255,255,255,0.85);
+  }
+  .phone .play{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:0;height:0;
+    border-top:7px solid transparent;
+    border-bottom:7px solid transparent;
+    border-left:11px solid rgba(255,255,255,0.85);
+    z-index:2;
+  }
+  .phone:nth-child(1){background:linear-gradient(160deg,#FF6F9E,#4A3F6B);}
+  .phone:nth-child(2){background:linear-gradient(160deg,#5FE3C8,#1C1B33);transform:translateY(18px);}
+  .phone:nth-child(3){background:linear-gradient(160deg,#FFC857,#FF6F9E);}
+  .phone:nth-child(4){background:linear-gradient(160deg,#4A3F6B,#5FE3C8);transform:translateY(18px);}
+  .phone:nth-child(5){background:linear-gradient(160deg,#FF6F9E,#FFC857);}
+  .phone:nth-child(6){background:linear-gradient(160deg,#5FE3C8,#FF6F9E);transform:translateY(-10px);}
+  .phone:nth-child(7){background:linear-gradient(160deg,#4A3F6B,#FFC857);}
+  .phone:nth-child(8){background:linear-gradient(160deg,#FFC857,#4A3F6B);transform:translateY(-10px);}
+  .phone:nth-child(9){background:linear-gradient(160deg,#FF6F9E,#5FE3C8);}
+  .phone:nth-child(10){background:linear-gradient(160deg,#1C1B33,#FF6F9E);transform:translateY(-10px);}
+
+  /* ===== section common ===== */
+  section{padding:96px 0;position:relative;}
+  .section-label{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:13px;
+    letter-spacing:0.2em;
+    color:var(--pink);
+    margin-bottom:14px;
+    display:block;
+  }
+  h2{
+    font-size:clamp(24px,3.4vw,34px);
+    font-weight:900;
+    color:var(--text-dark);
+    margin-bottom:20px;
+  }
+
+  /* ===== understanding ===== */
+  .understand{background:#fff;}
+  .understand .wrap{
+    display:flex;
+    gap:60px;
+    flex-wrap:wrap;
+    align-items:flex-start;
+  }
+  .quote-block{
+    flex:1 1 480px;
+    min-width:280px;
+  }
+  .quote-block .quote{
+    font-size:clamp(19px,2.4vw,25px);
+    font-weight:700;
+    color:var(--plum);
+    border-left:4px solid var(--pink);
+    padding-left:22px;
+    margin:26px 0 30px;
+  }
+  .point-list{
+    flex:1 1 380px;
+    min-width:280px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .point-item{
+    background:var(--bg-light);
+    border-radius:16px;
+    padding:20px 24px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .point-item .mark{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg,var(--pink),var(--gold));
+    width:34px;height:34px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    font-size:14px;
+  }
+  .point-item p{font-size:14.5px;color:var(--text-dark);}
+  .point-item strong{display:block;font-size:15.5px;margin-bottom:4px;color:var(--plum);}
+
+  /* ===== value cards ===== */
+  .value{background:var(--bg-dark);color:var(--text-light);}
+  .value .section-label{color:var(--mint);}
+  .value h2{color:var(--text-light);}
+  .value-grid{
+    margin-top:44px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:22px;
+  }
+  .value-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.09);
+    border-radius:20px;
+    padding:30px 24px;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .value-card:hover{transform:translateY(-6px);border-color:rgba(255,111,158,0.5);}
+  .value-icon{
+    width:46px;height:46px;
+    border-radius:12px;
+    margin-bottom:18px;
+    background:linear-gradient(135deg,var(--pink),var(--mint));
+    position:relative;
+  }
+  .value-icon.alt1{background:linear-gradient(135deg,var(--gold),var(--pink));}
+  .value-icon.alt2{background:linear-gradient(135deg,var(--mint),var(--plum));}
+  .value-icon.alt3{background:linear-gradient(135deg,var(--pink),var(--plum));}
+  .value-icon.alt4{background:linear-gradient(135deg,var(--gold),var(--mint));}
+  .value-card h3{
+    font-size:17.5px;
+    margin-bottom:10px;
+    color:var(--text-light);
+  }
+  .value-card p{
+    font-size:13.8px;
+    color:rgba(246,243,255,0.72);
+  }
+
+  /* ===== process ===== */
+  .process{background:#fff;}
+  .timeline{
+    margin-top:50px;
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    position:relative;
+  }
+  .step{
+    flex:1 1 180px;
+    min-width:150px;
+    padding:0 18px 18px 0;
+    position:relative;
+  }
+  .step .step-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:34px;
+    font-weight:700;
+    color:var(--pink);
+    opacity:0.85;
+    margin-bottom:8px;
+  }
+  .step h3{font-size:15.5px;margin-bottom:8px;color:var(--plum);}
+  .step p{font-size:13px;color:#5c5a72;}
+  .step:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:20px;right:0;
+    width:60%;
+    height:2px;
+    background:linear-gradient(90deg,var(--mint),transparent);
+  }
+  .duration-note{
+    margin-top:34px;
+    display:inline-block;
+    background:var(--bg-light);
+    padding:12px 22px;
+    border-radius:999px;
+    font-size:13.5px;
+    color:var(--plum);
+  }
+
+  /* ===== closing ===== */
+  .closing{
+    background:
+      radial-gradient(circle at 25% 30%, rgba(255,111,158,0.35), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(95,227,200,0.3), transparent 50%),
+      var(--bg-dark);
+    color:var(--text-light);
+    text-align:center;
+  }
+  .closing h2{color:#fff;font-size:clamp(24px,3.8vw,36px);}
+  .closing p{
+    max-width:560px;
+    margin:0 auto 36px;
+    color:rgba(246,243,255,0.8);
+    font-size:15px;
+  }
+  .closing .cta-row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;}
+  .trial-badge{
+    display:inline-block;
+    margin-bottom:24px;
+    font-size:12.5px;
+    color:var(--gold);
+    border:1px solid rgba(255,200,87,0.4);
+    padding:6px 16px;
+    border-radius:999px;
+  }
+
+  footer{
+    background:#141327;
+    color:rgba(246,243,255,0.5);
+    text-align:center;
+    padding:26px 0;
+    font-size:12.5px;
+  }
+
+  @media (max-width:720px){
+    .hero{padding:130px 0 70px;}
+    .phone-stage{grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px;}
+    .timeline{flex-direction:column;}
+    .step:not(:last-child)::after{display:none;}
+    .cta-btn.ghost{margin-left:0;margin-top:12px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">KAIRO<span>S</span></div>
+    <div class="header-tag">PROPOSAL FOR sakuraterrace</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">Kairos からのご提案</span>
+      <h1>1本が指を止め、<br><em>10本</em>が信頼をつくる。</h1>
+      <p class="lead">
+        美容・ダイエットのWebメディアに、AI動画で"毎日投稿できる強さ"を。
+        ショート動画10本のご依頼、Kairosが企画から納品までまとめて伴走します。
+      </p>
+      <a href="#contact" class="cta-btn">提案内容を相談する</a>
+      <a href="#value" class="cta-btn ghost">できることを見る</a>
+    </div>
+    <div class="phone-stage">
+      <div class="phone"><div class="play"></div><span class="num en">01</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">02</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">03</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">04</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">05</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">06</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">07</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">08</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">09</span></div>
+      <div class="phone"><div class="play"></div><span class="num en">10</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="quote-block">
+      <span class="section-label">UNDERSTANDING / 案件理解</span>
+      <h2>「AI動画だから安っぽい」を、<br>選ばれない理由にしない。</h2>
+      <p class="quote">
+        美容・ダイエット領域は、変化のビフォーアフターと"信頼できる語り口"が
+        すべて。AI生成だからこそ、企画と演出の設計力が結果を分けます。
+      </p>
+      <p style="font-size:14.5px;color:#5c5a72;">
+        今回のご依頼は「メディア構築のためのAI動画・ショート10本」。
+        単発の映像制作ではなく、継続配信を前提とした"量産できる仕組み"が
+        求められていると私たちは受け止めています。
+      </p>
+    </div>
+    <div class="point-list">
+      <div class="point-item">
+        <div class="mark en">01</div>
+        <div>
+          <strong>継続配信が前提のメディア設計</strong>
+          <p>1本の完成度だけでなく、10本・その先も同じ質で作り続けられる体制が必要。</p>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="mark en">02</div>
+        <div>
+          <strong>美容・ダイエットならではの信頼感</strong>
+          <p>誇張しすぎない演出、根拠の見せ方、視聴者が「自分ごと化」できる語り口が重要。</p>
+        </div>
+      </div>
+      <div class="point-item">
+        <div class="mark en">03</div>
+        <div>
+          <strong>限られた予算・期間での実行力</strong>
+          <p>5〜10万円という予算感でも、企画〜納品まで無駄なく進める設計力が問われる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value" id="value">
+  <div class="wrap">
+    <span class="section-label">WHAT WE PROVIDE</span>
+    <h2>Kairos が持ち込む、5つの価値</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-icon"></div>
+        <h3>AI動画 × 美容ディレクション</h3>
+        <p>AI生成技術と美容領域の演出知見を掛け合わせ、"それっぽさ"ではなく伝わる動画に仕上げます。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon alt1"></div>
+        <h3>ショート最適化の構成設計</h3>
+        <p>冒頭2秒のフック、変化の見せ場、CTAまで。スクロールを止める構成を10本すべてに設計します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon alt2"></div>
+        <h3>一貫したトンマナで量産</h3>
+        <p>色味・字幕デザイン・BGM選定のルールを最初に固定し、10本を"シリーズ"として統一します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon alt3"></div>
+        <h3>台本から納品まで一気通貫</h3>
+        <p>構成案・台本作成・AI生成・編集・字幕・BGM調整までワンストップで対応します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon alt4"></div>
+        <h3>次に活かせる振り返り</h3>
+        <p>納品後、次回以降の量産に活かせる簡易フィードバックポイントを共有します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <span class="section-label">HOW WE WORK</span>
+    <h2>進め方（10本納品までの流れ）</h2>
+    <div class="timeline">
+      <div class="step">
+        <div class="step-num en">01</div>
+        <h3>ヒアリング</h3>
+        <p>メディアのトーン、ターゲット、既存コンテンツを確認</p>
+      </div>
+      <div class="step">
+        <div class="step-num en">02</div>
+        <h3>構成・台本設計</h3>
+        <p>10本分のテーマ配分とフック構成を作成</p>
+      </div>
+      <div class="step">
+        <div class="step-num en">03</div>
+        <h3>AI動画生成</h3>
+        <p>台本をもとにAIで映像素材を生成</p>
+      </div>
+      <div class="step">
+        <div class="step-num en">04</div>
+        <h3>編集・字幕・BGM</h3>
+        <p>トンマナを統一しながら仕上げ編集</p>
+      </div>
+      <div class="step">
+        <div class="step-num en">05</div>
+        <h3>初稿確認・修正</h3>
+        <p>フィードバックを反映し完成度を調整</p>
+      </div>
+      <div class="step">
+        <div class="step-num en">06</div>
+        <h3>納品</h3>
+        <p>10本まとめて、または段階的に納品</p>
+      </div>
+    </div>
+    <div class="duration-note">目安期間：ご発注から <span class="en" style="font-weight:700;">2〜3週間</span> で10本納品</div>
+  </div>
+</section>
+
+<section class="closing" id="contact">
+  <div class="wrap">
+    <span class="trial-badge">まずは1本、テスト制作からでもOK</span>
+    <h2>その動画、AIで作ったと気づかれない仕上がりへ。</h2>
+    <p>
+      美容・ダイエットメディアの立ち上げに、Kairosがショート動画10本という
+      "はじめの一歩"を、質を落とさず伴走します。まずは構成案からご相談ください。
+    </p>
+    <div class="cta-row">
+      <a href="#" class="cta-btn">この内容で相談する</a>
+      <a href="#" class="cta-btn ghost">見積り・詳細を聞く</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Kairos — Web制作・システム開発チーム / Proposal for sakuraterrace
+</footer>
+
+</body>
+</html>
